@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBLIOTEC - Adicionar Livro</title>
+    <link rel="icon" href="/assets/Camada_1.svg" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/Camada_1.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <nav class="navbar">
+               <div class="logo">
+    <img src="/assets/Camada_1.svg" alt="BIBLIOTEC Logo" class="logo-image">
+    <h1 class="logo-text">BIBLIOTEC</h1>
+</div>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Início</a>
+                    <a href="criar-livro.html" class="active"><i class="fas fa-plus-circle"></i> Adicionar Livro</a>
+                    <a href="admin.html"><i class="fas fa-cog"></i> Admin</a>
+                    <a href="perfil.html"><i class="fas fa-user"></i> Perfil</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="create-book-container">
+            <div class="create-book-header">
+                <h2><i class="fas fa-book-medical"></i> Adicionar Novo Livro</h2>
+                <p>Preencha os dados para adicionar um novo livro à biblioteca</p>
+            </div>
+
+            <div class="create-book-card">
+                <form id="create-book-form" class="create-book-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-title">
+                                <i class="fas fa-heading"></i> Título do Livro *
+                            </label>
+                            <input type="text" id="book-title" required 
+                                   placeholder="Ex: Dom Casmurro" 
+                                   minlength="3" maxlength="200">
+                            <small class="form-help">Mínimo 3 caracteres</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="book-author">
+                                <i class="fas fa-user-edit"></i> Autor *
+                            </label>
+                            <input type="text" id="book-author" required 
+                                   placeholder="Ex: Machado de Assis"
+                                   minlength="3" maxlength="100">
+                            <small class="form-help">Nome completo do autor</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-image-url">
+                            <i class="fas fa-image"></i> URL da Capa
+                        </label>
+                        <input type="url" id="book-image-url" 
+                               placeholder="https://exemplo.com/capa-livro.jpg"
+                               pattern="https?://.+">
+                        <small class="form-help">Link para imagem da capa (opcional)</small>
+                        <div class="image-preview" id="image-preview">
+                            <i class="fas fa-book"></i>
+                            <span>Pré-visualização aparecerá aqui</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-genre">
+                                <i class="fas fa-tags"></i> Gênero *
+                            </label>
+                            <select id="book-genre" required>
+                                <option value="">Selecione um gênero</option>
+                                <option value="ficcao">Ficção</option>
+                                <option value="romance">Romance</option>
+                                <option value="fantasia">Fantasia</option>
+                                <option value="aventura">Aventura</option>
+                                <option value="suspense">Suspense</option>
+                                <option value="terror">Terror</option>
+                                <option value="biografia">Biografia</option>
+                                <option value="historia">História</option>
+                                <option value="ciencia">Ciência</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="autoajuda">Autoajuda</option>
+                                <option value="poesia">Poesia</option>
+                                <option value="drama">Drama</option>
+                                <option value="comedia">Comédia</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="book-isbn">
+                                <i class="fas fa-barcode"></i> ISBN
+                            </label>
+                            <input type="text" id="book-isbn" 
+                                   placeholder="Ex: 978-8535911234"
+                                   pattern="[0-9\-]+">
+                            <small class="form-help">Código ISBN do livro (opcional)</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-pages">
+                                <i class="fas fa-file-alt"></i> Número de Páginas
+                            </label>
+                            <input type="number" id="book-pages" 
+                                   min="1" max="5000"
+                                   placeholder="Ex: 256">
+                            <small class="form-help">Número total de páginas</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="book-language">
+                                <i class="fas fa-language"></i> Idioma
+                            </label>
+                            <select id="book-language">
+                                <option value="portugues">Português</option>
+                                <option value="ingles">Inglês</option>
+                                <option value="espanhol">Espanhol</option>
+                                <option value="frances">Francês</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-synopsis">
+                            <i class="fas fa-align-left"></i> Sinopse *
+                        </label>
+                        <textarea id="book-synopsis" required 
+                                  rows="6" 
+                                  placeholder="Descreva a história do livro, os personagens principais, o enredo e o que torna este livro especial..."
+                                  minlength="50" maxlength="2000"></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span> / 2000 caracteres
+                        </div>
+                        <small class="form-help">Mínimo 50 caracteres. Descreva detalhadamente a obra.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" id="book-confirm" required>
+                            <span>Confirmo que as informações estão corretas e tenho permissão para adicionar este livro à biblioteca.</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">
+                            <i class="fas fa-save"></i> Salvar Livro
+                        </button>
+                        <button type="button" class="btn-secondary" id="preview-btn">
+                            <i class="fas fa-eye"></i> Pré-visualizar
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Limpar Formulário
+                        </button>
+                        <a href="index.html" class="btn-secondary">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+
+                <div class="form-tips">
+                    <h4><i class="fas fa-lightbulb"></i> Dicas para uma boa descrição:</h4>
+                    <ul>
+                        <li>Mencione os personagens principais</li>
+                        <li>Descreva o conflito central da história</li>
+                        <li>Fale sobre o tema principal do livro</li>
+                        <li>Mencione o público-alvo</li>
+                        <li>Destaque o que torna o livro único</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modal de Pré-visualização -->
+            <div id="preview-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h3><i class="fas fa-eye"></i> Pré-visualização do Livro</h3>
+                    <div id="book-preview" class="book-preview">
+                        <!-- Conteúdo será preenchido por JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/criar-livro.js"></script>
+</body>
+</html>

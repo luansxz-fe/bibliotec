@@ -1,0 +1,53 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "Dom Casmurro",
+      "author": "Machado de Assis",
+      "synopsis": "A obra narra a vida de Bentinho e Capitu, abordando ciúmes e traições numa trama psicológica profunda.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/71Q1tPupKjL.jpg",
+      "genre": "classico",
+      "isbn": "9788535911234",
+      "pages": 256,
+      "rating": 4.5,
+      "createdAt": "2025-12-12T05:12:31.026Z"
+    },
+    {
+      "id": "2",
+      "title": "1984",
+      "author": "George Orwell",
+      "synopsis": "Uma distopia sobre vigilância totalitária e controle social num futuro sombrio.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/81WJY+1SJqL.jpg",
+      "genre": "ficcao",
+      "isbn": "9788535914567",
+      "pages": 328,
+      "rating": 4.8,
+      "createdAt": "2025-12-12T05:12:31.026Z"
+    },
+    {
+      "id": "1765516744448",
+      "title": "Ferreirazzzzzz",
+      "author": "Luanzzzzzz",
+      "synopsis": "Um livro bem legal",
+      "image": "",
+      "genre": "outros",
+      "isbn": "",
+      "pages": 0,
+      "rating": 0,
+      "createdAt": "2025-12-12T05:19:04.448Z",
+      "updatedAt": "2025-12-12T05:21:34.814Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "admin001",
+      "name": "Administrador",
+      "email": "admin@aluno.senai.br",
+      "password": "admin123",
+      "createdAt": "2025-12-12T05:12:31.026Z",
+      "isAdmin": true
+    }
+  ],
+  "reservations": [],
+  "reviews": []
+}

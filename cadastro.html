@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBLIOTEC - Cadastro</title>
+    <link rel="icon" href="/assets/Camada_1.svg" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/Camada_1.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="back-home">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <div class="logo-auth">
+    <img src="/assets/Camada_1.svg" alt="BIBLIOTEC" class="logo-auth-image">
+    <h2 class="logo-auth-text">BIBLIOTEC</h2>
+</div>
+                <h3>Crie sua conta</h3>
+                <p>Junte-se à nossa comunidade de leitores do SENAI</p>
+            </div>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="reg-name"><i class="fas fa-user"></i> Nome Completo</label>
+                    <input type="text" id="reg-name" required placeholder="Seu nome completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-email"><i class="fas fa-envelope"></i> E-mail Institucional</label>
+                    <input type="email" id="reg-email" required placeholder="seunome@aluno.senai.br">
+                    <small class="email-help">Apenas emails @aluno.senai.br são aceitos</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-password"><i class="fas fa-lock"></i> Senha</label>
+                    <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+                    <span class="toggle-password" id="toggle-reg-password">
+                        <i class="far fa-eye"></i>
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-confirm-password"><i class="fas fa-lock"></i> Confirmar Senha</label>
+                    <input type="password" id="reg-confirm-password" required placeholder="Confirme sua senha">
+                    <span class="toggle-password" id="toggle-reg-confirm">
+                        <i class="far fa-eye"></i>
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <span>Concordo com os <a href="#">Termos de Serviço</a> e <a href="#">Política de Privacidade</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus"></i> Criar Conta
+                </button>
+
+                <div class="auth-divider">
+                    <span>ou</span>
+                </div>
+
+                <p class="auth-redirect">
+                    Já tem uma conta? <a href="login.html">Faça login aqui</a>
+                </p>
+            </form>
+        </div>
+
+        <div class="auth-side">
+            <div class="auth-quote">
+                <i class="fas fa-quote-left"></i>
+                <p>"Um livro deve ser o machado que quebra o mar gelado dentro de nós."</p>
+                <span>- Franz Kafka</span>
+            </div>
+            <div class="auth-benefits">
+                <h4>Por que se cadastrar?</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Reserve livros gratuitamente</li>
+                    <li><i class="fas fa-check-circle"></i> Salve seus favoritos</li>
+                    <li><i class="fas fa-check-circle"></i> Receba recomendações personalizadas</li>
+                    <li><i class="fas fa-check-circle"></i> Acompanhe suas leituras</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

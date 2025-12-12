@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBLIOTEC - Sua Livraria Digital</title>
+    <link rel="icon" href="/assets/Camada_1.svg" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/Camada_1.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/Camada_1.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/Camada_1.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <nav class="navbar">
+                <div class="logo">
+                   <img src="/assets/Camada_1.svg" alt="BIBLIOTEC Logo" class="logo-image">
+                    <h1>BIBLIOTEC</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="active"><i class="fas fa-home"></i> Início</a>
+                    <a href="#livros"><i class="fas fa-book"></i> Livros</a>
+                    <a href="#sobre"><i class="fas fa-info-circle"></i> Sobre</a>
+                    <a href="perfil.html" id="perfil-link"><i class="fas fa-user"></i> Perfil</a>
+                    <a href="login.html" id="login-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="admin.html" id="admin-link" style="display:none;"><i class="fas fa-cog"></i> Admin</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Descubra mundos através das páginas</h2>
+                <p>16 mil livros esperando por você. Reserve, favorito e mergulhe na leitura.</p>
+                <a href="#livros" class="btn-primary">Explorar Livros</a>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-book-reader"></i>
+            </div>
+        </section>
+
+        <!-- Filtros e Busca -->
+        <section class="filters">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Buscar por título, autor ou gênero...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="filter-options">
+                <select id="genre-filter">
+                    <option value="">Todos os Gêneros</option>
+                    <option value="ficcao">Ficção</option>
+                    <option value="romance">Romance</option>
+                    <option value="fantasia">Fantasia</option>
+                    <option value="tecnologia">Tecnologia</option>
+                    <option value="biografia">Biografia</option>
+                </select>
+                <button id="filter-favorites" class="btn-secondary">
+                    <i class="far fa-heart"></i> Favoritos
+                </button>
+                <button id="filter-reservations" class="btn-secondary">
+                    <i class="far fa-calendar-check"></i> Minhas Reservas
+                </button>
+            </div>
+        </section>
+
+        <!-- Lista de Livros -->
+        <section id="livros" class="books-section">
+            <h2 class="section-title">Nossa Coleção</h2>
+            <div id="books-container" class="books-grid">
+                <!-- Livros serão carregados via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sobre a BIBLIOTEC -->
+        <section id="sobre" class="about-section">
+            <h2 class="section-title">Sobre a BIBLIOTEC</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>A BIBLIOTEC é uma livraria digital inovadora que conecta leitores aos seus livros favoritos. Oferecemos uma experiência completa de descoberta, reserva e organização de leitura.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h3>Reservas Inteligentes</h3>
+                            <p>Reserve livros e gerencie prazos de devolução</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-star"></i>
+                            <h3>Favoritos</h3>
+                            <p>Salve seus livros preferidos para ler depois</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-comments"></i>
+                            <h3>Avaliações</h3>
+                            <p>Compartilhe sua opinião sobre as leituras</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avaliações dos Clientes -->
+        <section class="reviews-section">
+            <h2 class="section-title">O que nossos leitores dizem</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>Maria Silva</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-date">15/03/2024</span>
+                    </div>
+                    <p>"Adorei a experiência! Encontrei livros raros que procurava há anos. O sistema de reservas é perfeito."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>João Santos</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-date">10/03/2024</span>
+                    </div>
+                    <p>"Interface muito intuitiva. Consigo gerenciar todas minhas leituras em um só lugar. Recomendo!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>Ana Costa</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-date">05/03/2024</span>
+                    </div>
+                    <p>"Os lembretes de devolução são muito úteis. Nunca mais paguei multa por atraso!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BIBLIOTEC</h3>
+                    <p>Sua porta de entrada para o mundo da leitura digital</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-envelope"></i> contato@bibliotec.com</p>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Siga-nos</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BIBLIOTEC. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para Detalhes do Livro -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-book-details"></div>
+            <div id="modal-book-reviews" class="book-reviews">
+                <h3>Avaliações</h3>
+                <div id="reviews-list"></div>
+                <form id="review-form" class="review-form">
+                    <h4>Deixe sua avaliação</h4>
+                    <div class="rating-input">
+                        <span>Avaliação:</span>
+                        <div class="stars-input">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <textarea id="review-text" placeholder="Compartilhe sua experiência com este livro..." required></textarea>
+                    <button type="submit" class="btn-primary">Enviar Avaliação</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/reservas.js"></script>
+    <script src="js/reviews.js"></script>
+</body>
+</html>

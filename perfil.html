@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBLIOTEC - Meu Perfil</title>
+    <link rel="icon" href="/assets/Camada_1.svg" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/Camada_1.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <nav class="navbar">
+                <div class="logo">
+    <img src="/assets/Camada_1.svg" alt="BIBLIOTEC Logo" class="logo-image">
+    <h1 class="logo-text">BIBLIOTEC</h1>
+</div>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Início</a>
+                    <a href="perfil.html" class="active"><i class="fas fa-user"></i> Perfil</a>
+                    <button id="logout-btn" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2 id="profile-name">Carregando...</h2>
+                    <p id="profile-email">Carregando...</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span id="reservations-count">0</span>
+                            <small>Reservas</small>
+                        </div>
+                        <div class="stat">
+                            <span id="favorites-count">0</span>
+                            <small>Favoritos</small>
+                        </div>
+                        <div class="stat">
+                            <span id="reviews-count">0</span>
+                            <small>Avaliações</small>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="profile-menu">
+                    <a href="#meus-dados" class="active" data-tab="dados">
+                        <i class="fas fa-user-cog"></i> Meus Dados
+                    </a>
+                    <a href="#minhas-reservas" data-tab="reservas">
+                        <i class="fas fa-calendar-check"></i> Minhas Reservas
+                    </a>
+                    <a href="#meus-favoritos" data-tab="favoritos">
+                        <i class="fas fa-heart"></i> Meus Favoritos
+                    </a>
+                    <a href="#minhas-avaliacoes" data-tab="avaliacoes">
+                        <i class="fas fa-star"></i> Minhas Avaliações
+                    </a>
+                    <a href="#configuracoes" data-tab="config">
+                        <i class="fas fa-cog"></i> Configurações
+                    </a>
+                </nav>
+
+                <button id="delete-account-btn" class="btn-danger">
+                    <i class="fas fa-trash"></i> Excluir Conta
+                </button>
+            </div>
+
+            <div class="profile-content">
+                <!-- Dados Pessoais -->
+                <div id="dados-tab" class="tab-content active">
+                    <h3><i class="fas fa-user-cog"></i> Meus Dados</h3>
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-group">
+                            <label for="profile-name-input">Nome Completo</label>
+                            <input type="text" id="profile-name-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email-input">E-mail</label>
+                            <input type="email" id="profile-email-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-phone">Telefone</label>
+                            <input type="tel" id="profile-phone" placeholder="(11) 99999-9999">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-address">Endereço</label>
+                            <textarea id="profile-address" rows="3" placeholder="Seu endereço para entrega"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Salvar Alterações
+                        </button>
+                    </form>
+
+                    <div class="change-password">
+                        <h4>Alterar Senha</h4>
+                        <form id="change-password-form">
+                            <div class="form-group">
+                                <label for="current-password">Senha Atual</label>
+                                <input type="password" id="current-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">Nova Senha</label>
+                                <input type="password" id="new-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-new-password">Confirmar Nova Senha</label>
+                                <input type="password" id="confirm-new-password" required>
+                            </div>
+                            <button type="submit" class="btn-secondary">
+                                <i class="fas fa-key"></i> Alterar Senha
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reservas -->
+                <div id="reservas-tab" class="tab-content">
+                    <h3><i class="fas fa-calendar-check"></i> Minhas Reservas</h3>
+                    <div id="reservations-list" class="reservations-grid">
+                        <!-- Reservas serão carregadas aqui -->
+                    </div>
+                </div>
+
+                <!-- Favoritos -->
+                <div id="favoritos-tab" class="tab-content">
+                    <h3><i class="fas fa-heart"></i> Meus Favoritos</h3>
+                    <div id="favorites-list" class="books-grid">
+                        <!-- Favoritos serão carregados aqui -->
+                    </div>
+                </div>
+
+                <!-- Avaliações -->
+                <div id="avaliacoes-tab" class="tab-content">
+                    <h3><i class="fas fa-star"></i> Minhas Avaliações</h3>
+                    <div id="my-reviews-list">
+                        <!-- Avaliações do usuário -->
+                    </div>
+                </div>
+
+                <!-- Configurações -->
+                <div id="config-tab" class="tab-content">
+                    <h3><i class="fas fa-cog"></i> Configurações</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <h4><i class="fas fa-bell"></i> Notificações</h4>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="notifications-email" checked>
+                                <label for="notifications-email">E-mail de lembretes</label>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="notifications-reservations" checked>
+                                <label for="notifications-reservations">Novas reservas</label>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <h4><i class="fas fa-eye"></i> Privacidade</h4>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="privacy-profile">
+                                <label for="privacy-profile">Perfil público</label>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="privacy-reviews" checked>
+                                <label for="privacy-reviews">Mostrar minhas avaliações</label>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <h4><i class="fas fa-palette"></i> Aparência</h4>
+                            <select id="theme-selector" class="theme-selector">
+                                <option value="light">Tema Claro</option>
+                                <option value="dark">Tema Escuro</option>
+                                <option value="blue" selected>Tema Azul</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="save-settings" class="btn-primary">
+                        <i class="fas fa-save"></i> Salvar Configurações
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content modal-sm">
+            <h3 id="confirm-title">Confirmar ação</h3>
+            <p id="confirm-message">Tem certeza que deseja realizar esta ação?</p>
+            <div class="modal-actions">
+                <button id="confirm-cancel" class="btn-secondary">Cancelar</button>
+                <button id="confirm-ok" class="btn-danger">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/reservas.js"></script>
+    <script src="js/reviews.js"></script>
+</body>
+</html>

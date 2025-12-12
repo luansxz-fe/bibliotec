@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBLIOTEC - Administração</title>
+    <link rel="icon" href="/assets/Camada_1.svg" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/Camada_1.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <nav class="navbar">
+                <div class="logo">
+    <img src="/assets/Camada_1.svg" alt="BIBLIOTEC Logo" class="logo-image">
+    <h1 class="logo-text">BIBLIOTEC</h1>
+</div>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Início</a>
+                    <a href="admin.html" class="active"><i class="fas fa-cog"></i> Admin</a>
+                    <a href="perfil.html"><i class="fas fa-user"></i> Perfil</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="admin-container">
+            <div class="admin-header">
+                <h2><i class="fas fa-tools"></i> Painel Administrativo</h2>
+                <p>Gerencie livros, usuários e configurações do sistema</p>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="livros">Gerenciar Livros</button>
+                <button class="admin-tab" data-tab="usuarios">Usuários</button>
+                <button class="admin-tab" data-tab="reservas">Todas as Reservas</button>
+                <button class="admin-tab" data-tab="avaliacoes">Avaliações</button>
+                <button class="admin-tab" data-tab="api">API Thunder Client</button>
+            </div>
+
+            <!-- Gerenciar Livros -->
+            <div id="livros-tab" class="admin-tab-content active">
+                <div class="admin-card">
+                    <h3><i class="fas fa-plus-circle"></i> Adicionar Novo Livro</h3>
+                    <form id="add-book-form" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-title">Título *</label>
+                                <input type="text" id="book-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-author">Autor *</label>
+                                <input type="text" id="book-author" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-image">URL da Imagem</label>
+                                <input type="url" id="book-image" placeholder="https://exemplo.com/livro.jpg">
+                            </div>
+                            <div class="form-group">
+                                <label for="book-genre">Gênero</label>
+                                <select id="book-genre">
+                                    <option value="ficcao">Ficção</option>
+                                    <option value="romance">Romance</option>
+                                    <option value="fantasia">Fantasia</option>
+                                    <option value="tecnologia">Tecnologia</option>
+                                    <option value="biografia">Biografia</option>
+                                    <option value="ciencia">Ciência</option>
+                                    <option value="historia">História</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-synopsis">Sinopse *</label>
+                            <textarea id="book-synopsis" rows="4" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-isbn">ISBN</label>
+                                <input type="text" id="book-isbn">
+                            </div>
+                            <div class="form-group">
+                                <label for="book-pages">Número de Páginas</label>
+                                <input type="number" id="book-pages" min="1">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Adicionar Livro
+                        </button>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h3><i class="fas fa-books"></i> Todos os Livros (16)</h3>
+                    <div id="admin-books-list" class="admin-table-container">
+                        <!-- Lista de livros será carregada aqui -->
+                    </div>
+                </div>
+            </div>
+            <!-- No admin.html, atualize o nav-links -->
+<div class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Início</a>
+    <a href="criar-livro.html"><i class="fas fa-plus-circle"></i> Criar Livro</a>
+    <a href="admin.html" class="active"><i class="fas fa-cog"></i> Admin</a>
+    <a href="perfil.html"><i class="fas fa-user"></i> Perfil</a>
+</div>
+
+            <!-- Usuários -->
+            <div id="usuarios-tab" class="admin-tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-users"></i> Usuários Cadastrados</h3>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>E-mail</th>
+                                    <th>Data Cadastro</th>
+                                    <th>Reservas</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table">
+                                <!-- Usuários serão carregados aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reservas -->
+            <div id="reservas-tab" class="admin-tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Todas as Reservas</h3>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Livro</th>
+                                    <th>Usuário</th>
+                                    <th>Data Reserva</th>
+                                    <th>Data Devolução</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-reservations-table">
+                                <!-- Reservas serão carregadas aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avaliações -->
+            <div id="avaliacoes-tab" class="admin-tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-star"></i> Todas as Avaliações</h3>
+                    <div id="all-reviews-list" class="reviews-admin">
+                        <!-- Avaliações serão carregadas aqui -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Thunder Client -->
+            <div id="api-tab" class="admin-tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-code"></i> API para Thunder Client</h3>
+                    <div class="api-info">
+                        <p>Use os seguintes endpoints para testar no Thunder Client:</p>
+                        
+                        <div class="api-endpoint">
+                            <h4><span class="method get">GET</span> /api/books</h4>
+                            <p>Retorna todos os livros</p>
+                            <code>http://localhost:5500/api/books</code>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <h4><span class="method post">POST</span> /api/books</h4>
+                            <p>Adiciona um novo livro</p>
+                            <code>http://localhost:5500/api/books</code>
+                            <pre>{
+  "title": "Título do Livro",
+  "author": "Autor",
+  "synopsis": "Sinopse...",
+  "image": "url-da-imagem",
+  "genre": "ficcao"
+}</pre>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <h4><span class="method get">GET</span> /api/books/:id</h4>
+                            <p>Retorna um livro específico</p>
+                            <code>http://localhost:5500/api/books/1</code>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <h4><span class="method put">PUT</span> /api/books/:id</h4>
+                            <p>Atualiza um livro</p>
+                            <code>http://localhost:5500/api/books/1</code>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <h4><span class="method delete">DELETE</span> /api/books/:id</h4>
+                            <p>Remove um livro</p>
+                            <code>http://localhost:5500/api/books/1</code>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <h4><span class="method post">POST</span> /api/reservations</h4>
+                            <p>Cria uma reserva</p>
+                            <code>http://localhost:5500/api/reservations</code>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <h4><span class="method post">POST</span> /api/reviews</h4>
+                            <p>Adiciona uma avaliação</p>
+                            <code>http://localhost:5500/api/reviews</code>
+                        </div>
+                        
+                        <div class="api-instructions">
+                            <h4>Como usar:</h4>
+                            <ol>
+                                <li>Instale a extensão Thunder Client no VS Code</li>
+                                <li>Abra o Thunder Client (Ctrl+Shift+P → Thunder Client)</li>
+                                <li>Crie uma nova requisição com os endpoints acima</li>
+                                <li>Para POST/PUT, adicione no body (JSON):</li>
+                                <li>Os dados são persistidos no localStorage</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>
