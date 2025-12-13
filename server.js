@@ -6,16 +6,13 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 app.use(express.urlencoded({ extended: true }));
 
-// Arquivo de dados
 const DATA_FILE = 'database.json';
 
-// Inicializar dados
 function initDatabase() {
     if (!fs.existsSync(DATA_FILE)) {
         const initialData = {
@@ -60,11 +57,10 @@ function initDatabase() {
         };
         
         fs.writeFileSync(DATA_FILE, JSON.stringify(initialData, null, 2));
-        console.log('📁 Banco de dados inicializado com sucesso!');
+        console.log('Banco de dados inicializado com sucesso!');
     }
 }
 
-// Ler dados
 function readData() {
     try {
         const data = fs.readFileSync(DATA_FILE, 'utf8');
@@ -75,7 +71,6 @@ function readData() {
     }
 }
 
-// Salvar dados
 function saveData(data) {
     try {
         fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
@@ -86,9 +81,6 @@ function saveData(data) {
     }
 }
 
-// ========== ROTAS DA API ==========
-
-// GET - Listar todos os livros
 app.get('/api/books', (req, res) => {
     const data = readData();
     res.json({
@@ -98,7 +90,6 @@ app.get('/api/books', (req, res) => {
     });
 });
 
-// GET - Buscar livro por ID
 app.get('/api/books/:id', (req, res) => {
     const data = readData();
     const book = data.books.find(b => b.id === req.params.id);
@@ -116,7 +107,6 @@ app.get('/api/books/:id', (req, res) => {
     });
 });
 
-// POST - Criar novo livro
 app.post('/api/books', (req, res) => {
     const { title, author, synopsis, image, genre, isbn, pages } = req.body;
     
@@ -157,7 +147,6 @@ app.post('/api/books', (req, res) => {
     }
 });
 
-// PUT - Atualizar livro
 app.put('/api/books/:id', (req, res) => {
     const data = readData();
     const bookIndex = data.books.findIndex(b => b.id === req.params.id);
@@ -191,7 +180,6 @@ app.put('/api/books/:id', (req, res) => {
     }
 });
 
-// DELETE - Remover livro
 app.delete('/api/books/:id', (req, res) => {
     const data = readData();
     const initialLength = data.books.length;
@@ -218,7 +206,6 @@ app.delete('/api/books/:id', (req, res) => {
     }
 });
 
-// POST - Criar reserva
 app.post('/api/reservations', (req, res) => {
     const { bookId, userId } = req.body;
     
@@ -231,7 +218,6 @@ app.post('/api/reservations', (req, res) => {
     
     const data = readData();
     
-    // Verificar se livro existe
     const book = data.books.find(b => b.id === bookId);
     if (!book) {
         return res.status(404).json({
@@ -240,7 +226,6 @@ app.post('/api/reservations', (req, res) => {
         });
     }
     
-    // Verificar se usuário existe
     const user = data.users.find(u => u.id === userId);
     if (!user) {
         return res.status(404).json({
@@ -274,7 +259,6 @@ app.post('/api/reservations', (req, res) => {
     }
 });
 
-// POST - Criar avaliação
 app.post('/api/reviews', (req, res) => {
     const { bookId, userId, rating, comment } = req.body;
     
@@ -287,7 +271,6 @@ app.post('/api/reviews', (req, res) => {
     
     const data = readData();
     
-    // Verificar se livro existe
     const book = data.books.find(b => b.id === bookId);
     if (!book) {
         return res.status(404).json({
@@ -296,7 +279,6 @@ app.post('/api/reviews', (req, res) => {
         });
     }
     
-    // Verificar se usuário existe
     const user = data.users.find(u => u.id === userId);
     if (!user) {
         return res.status(404).json({
@@ -317,7 +299,6 @@ app.post('/api/reviews', (req, res) => {
     
     data.reviews.push(newReview);
     
-    // Atualizar rating do livro
     const bookReviews = data.reviews.filter(r => r.bookId === bookId);
     const averageRating = bookReviews.reduce((sum, review) => sum + review.rating, 0) / bookReviews.length;
     
@@ -340,7 +321,6 @@ app.post('/api/reviews', (req, res) => {
     }
 });
 
-// GET - Listar usuários
 app.get('/api/users', (req, res) => {
     const data = readData();
     const usersWithoutPasswords = data.users.map(({ password, ...user }) => user);
@@ -352,7 +332,6 @@ app.get('/api/users', (req, res) => {
     });
 });
 
-// GET - Health check
 app.get('/api/health', (req, res) => {
     res.json({
         status: 'healthy',
@@ -362,9 +341,6 @@ app.get('/api/health', (req, res) => {
     });
 });
 
-// ========== ROTAS DO FRONTEND ==========
-
-// Servir páginas HTML
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -389,16 +365,13 @@ app.get('/criar-livro', (req, res) => {
     res.sendFile(path.join(__dirname, 'criar-livro.html'));
 });
 
-// Iniciar servidor
 app.listen(PORT, () => {
     initDatabase();
     console.log(`
-    🚀 BIBLIOTEC Server iniciado!
-    
-    📚 Frontend: http://localhost:${PORT}
-    🔧 API: http://localhost:${PORT}/api
-    
-    📌 Endpoints disponíveis:
+     BIBLIOTEC Server iniciado!
+     Frontend/ NAVEGADOR: http://localhost:${PORT}
+     API/ THUNDER CLIENTE: http://localhost:${PORT}/api
+     Comandos disponíveis do thunder:
     GET    /api/books           - Listar todos os livros
     GET    /api/books/:id       - Buscar livro por ID
     POST   /api/books           - Criar novo livro
@@ -408,8 +381,7 @@ app.listen(PORT, () => {
     POST   /api/reviews         - Criar avaliação
     GET    /api/users           - Listar usuários
     GET    /api/health          - Health check
-    
-    ⚡ Use 'npm start' para iniciar
-    🔄 Use 'npm run dev' para desenvolvimento com auto-reload
+     Use 'npm start' para iniciar o server
+    LOGIN DE ADM NO SITE: admin@aluno.senai.br, senha:admin123, funções extras, como adicionar livros!
     `);
 });

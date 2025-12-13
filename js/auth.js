@@ -1,23 +1,17 @@
-// Sistema de Autenticação
 class AuthSystem {
     constructor() {
         this.currentUser = null;
         this.init();
     }
-
-    // Função para validar email do SENAI
     isValidSenaiEmail(email) {
         const senaiRegex = /^[a-zA-Z0-9._%+-]+@aluno\.senai\.br$/i;
         return senaiRegex.test(email);
     }
 
     init() {
-        // Carrega usuário atual do localStorage
         this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
         this.updateUI();
         this.setupEventListeners();
-        
-        // Adiciona usuário admin padrão se não existir
         this.createDefaultAdmin();
     }
 
@@ -30,7 +24,7 @@ class AuthSystem {
                 id: 'admin001',
                 name: 'Administrador',
                 email: 'admin@aluno.senai.br',
-                password: 'admin123', // Senha padrão
+                password: 'admin123', 
                 createdAt: new Date().toISOString(),
                 isAdmin: true
             };
@@ -42,7 +36,6 @@ class AuthSystem {
     }
 
     setupEventListeners() {
-        // Login
         const loginForm = document.getElementById('login-form');
         if (loginForm) {
             loginForm.addEventListener('submit', (e) => {
@@ -50,7 +43,6 @@ class AuthSystem {
                 this.login();
             });
             
-            // Validação em tempo real do email
             const emailInput = loginForm.querySelector('#email');
             if (emailInput) {
                 emailInput.addEventListener('input', () => {
@@ -59,7 +51,6 @@ class AuthSystem {
             }
         }
 
-        // Cadastro
         const registerForm = document.getElementById('register-form');
         if (registerForm) {
             registerForm.addEventListener('submit', (e) => {
@@ -67,7 +58,6 @@ class AuthSystem {
                 this.register();
             });
             
-            // Validação em tempo real do email
             const regEmailInput = registerForm.querySelector('#reg-email');
             if (regEmailInput) {
                 regEmailInput.addEventListener('input', () => {
@@ -76,7 +66,6 @@ class AuthSystem {
             }
         }
 
-        // Logout
         const logoutBtn = document.getElementById('logout-btn');
         if (logoutBtn) {
             logoutBtn.addEventListener('click', () => {
@@ -84,7 +73,6 @@ class AuthSystem {
             });
         }
 
-        // Excluir conta
         const deleteAccountBtn = document.getElementById('delete-account-btn');
         if (deleteAccountBtn) {
             deleteAccountBtn.addEventListener('click', () => {
@@ -92,7 +80,6 @@ class AuthSystem {
             });
         }
 
-        // Validação no perfil
         const profileForm = document.getElementById('profile-form');
         if (profileForm) {
             profileForm.addEventListener('submit', (e) => {
@@ -108,7 +95,6 @@ class AuthSystem {
             }
         }
 
-        // Alterar senha
         const changePasswordForm = document.getElementById('change-password-form');
         if (changePasswordForm) {
             changePasswordForm.addEventListener('submit', (e) => {
@@ -117,11 +103,9 @@ class AuthSystem {
             });
         }
 
-        // Toggle password visibility
         this.setupPasswordToggle();
     }
 
-    // Função para validar email em tempo real
     validateEmailInput(input) {
         const email = input.value;
         const formGroup = input.closest('.form-group');
@@ -176,27 +160,22 @@ class AuthSystem {
         const password = document.getElementById('password').value;
         const rememberMe = document.getElementById('remember-me')?.checked;
 
-        // Validação simples
         if (!email || !password) {
             this.showMessage('Por favor, preencha todos os campos', 'error');
             return;
         }
 
-        // Valida email do SENAI
         if (!this.isValidSenaiEmail(email)) {
             this.showMessage('Use apenas email institucional @aluno.senai.br', 'error');
             return;
         }
 
-        // Busca usuários
         const users = JSON.parse(localStorage.getItem('users') || '[]');
         const user = users.find(u => u.email === email && u.password === password);
 
         if (user) {
-            // Remove senha do objeto usuário
             const { password, ...userWithoutPassword } = user;
             
-            // Salva sessão
             this.currentUser = userWithoutPassword;
             localStorage.setItem('currentUser', JSON.stringify(userWithoutPassword));
             
@@ -206,7 +185,6 @@ class AuthSystem {
 
             this.showMessage('Login realizado com sucesso!', 'success');
             
-            // Redireciona após 1 segundo
             setTimeout(() => {
                 window.location.href = 'index.html';
             }, 1000);
@@ -222,13 +200,11 @@ class AuthSystem {
         const confirmPassword = document.getElementById('reg-confirm-password').value;
         const terms = document.getElementById('terms')?.checked;
 
-        // Validações
         if (!name || !email || !password || !confirmPassword) {
             this.showMessage('Por favor, preencha todos os campos', 'error');
             return;
         }
 
-        // Valida email do SENAI
         if (!this.isValidSenaiEmail(email)) {
             this.showMessage('Use apenas email institucional @aluno.senai.br', 'error');
             return;
@@ -249,27 +225,24 @@ class AuthSystem {
             return;
         }
 
-        // Verifica se usuário já existe
         const users = JSON.parse(localStorage.getItem('users') || '[]');
         if (users.some(u => u.email === email)) {
             this.showMessage('Este e-mail já está cadastrado', 'error');
             return;
         }
 
-        // Cria novo usuário
         const newUser = {
             id: Date.now().toString(),
             name,
             email,
             password,
             createdAt: new Date().toISOString(),
-            isAdmin: email === 'admin@aluno.senai.br' // Admin padrão
+            isAdmin: email === 'admin@aluno.senai.br' 
         };
 
         users.push(newUser);
         localStorage.setItem('users', JSON.stringify(users));
 
-        // Login automático
         const { password: _, ...userWithoutPassword } = newUser;
         this.currentUser = userWithoutPassword;
         localStorage.setItem('currentUser', JSON.stringify(userWithoutPassword));
@@ -289,23 +262,19 @@ class AuthSystem {
         const phone = document.getElementById('profile-phone').value;
         const address = document.getElementById('profile-address').value;
 
-        // Valida email do SENAI
         if (!this.isValidSenaiEmail(email)) {
             this.showMessage('Use apenas email institucional @aluno.senai.br', 'error');
             return;
         }
 
-        // Atualiza usuário atual
         const currentUser = auth.getCurrentUser();
         currentUser.name = name;
         currentUser.email = email;
         currentUser.phone = phone;
         currentUser.address = address;
 
-        // Atualiza localStorage
         localStorage.setItem('currentUser', JSON.stringify(currentUser));
 
-        // Atualiza lista de usuários
         const users = JSON.parse(localStorage.getItem('users') || '[]');
         const userIndex = users.findIndex(u => u.id === currentUser.id);
         if (userIndex !== -1) {
@@ -346,17 +315,14 @@ class AuthSystem {
             return;
         }
 
-        // Verifica senha atual
         if (users[userIndex].password !== currentPassword) {
             auth.showMessage('Senha atual incorreta', 'error');
             return;
         }
 
-        // Atualiza senha
         users[userIndex].password = newPassword;
         localStorage.setItem('users', JSON.stringify(users));
 
-        // Limpa formulário
         document.getElementById('change-password-form').reset();
         
         auth.showMessage('Senha alterada com sucesso!', 'success');
@@ -381,17 +347,14 @@ class AuthSystem {
     deleteAccount() {
         if (!this.currentUser) return;
 
-        // Remove usuário da lista
         const users = JSON.parse(localStorage.getItem('users') || '[]');
         const updatedUsers = users.filter(u => u.email !== this.currentUser.email);
         localStorage.setItem('users', JSON.stringify(updatedUsers));
 
-        // Remove dados do usuário
         localStorage.removeItem(`reservations_${this.currentUser.id}`);
         localStorage.removeItem(`favorites_${this.currentUser.id}`);
         localStorage.removeItem(`reviews_${this.currentUser.id}`);
 
-        // Logout
         this.logout();
         
         this.showMessage('Conta excluída com sucesso', 'success');
@@ -406,7 +369,6 @@ class AuthSystem {
             if (loginLink) loginLink.style.display = 'none';
             if (perfilLink) perfilLink.style.display = 'flex';
             
-            // Mostra link admin se for administrador
             if (adminLink && this.currentUser.isAdmin) {
                 adminLink.style.display = 'flex';
             }
@@ -416,7 +378,6 @@ class AuthSystem {
             if (adminLink) adminLink.style.display = 'none';
         }
 
-        // Atualiza perfil se na página de perfil
         this.updateProfilePage();
     }
 
@@ -433,7 +394,6 @@ class AuthSystem {
             document.getElementById('profile-address').value = this.currentUser.address || '';
         }
 
-        // Atualiza estatísticas
         this.updateUserStats();
     }
 
@@ -442,26 +402,21 @@ class AuthSystem {
 
         const userId = this.currentUser.id;
         
-        // Reservas
         const reservations = JSON.parse(localStorage.getItem(`reservations_${userId}`) || '[]');
         document.getElementById('reservations-count').textContent = reservations.length;
 
-        // Favoritos
         const favorites = JSON.parse(localStorage.getItem(`favorites_${userId}`) || '[]');
         document.getElementById('favorites-count').textContent = favorites.length;
 
-        // Avaliações
         const allReviews = JSON.parse(localStorage.getItem('reviews') || '[]');
         const userReviews = allReviews.filter(r => r.userId === userId);
         document.getElementById('reviews-count').textContent = userReviews.length;
     }
 
     showMessage(message, type) {
-        // Remove mensagem anterior
         const existingMessage = document.querySelector('.message');
         if (existingMessage) existingMessage.remove();
 
-        // Cria nova mensagem
         const messageDiv = document.createElement('div');
         messageDiv.className = `message message-${type}`;
         messageDiv.innerHTML = `
@@ -469,10 +424,8 @@ class AuthSystem {
             <button class="close-message">&times;</button>
         `;
 
-        // Adiciona ao body
         document.body.appendChild(messageDiv);
 
-        // Adiciona estilo
         messageDiv.style.cssText = `
             position: fixed;
             top: 20px;
@@ -491,7 +444,6 @@ class AuthSystem {
             background: ${type === 'success' ? 'var(--success)' : 'var(--danger)'};
         `;
 
-        // Animação
         const style = document.createElement('style');
         style.textContent = `
             @keyframes slideIn {
@@ -507,13 +459,11 @@ class AuthSystem {
         `;
         document.head.appendChild(style);
 
-        // Botão fechar
         const closeBtn = messageDiv.querySelector('.close-message');
         closeBtn.addEventListener('click', () => {
             messageDiv.remove();
         });
 
-        // Remove automaticamente após 5 segundos
         setTimeout(() => {
             if (messageDiv.parentNode) {
                 messageDiv.remove();
@@ -530,22 +480,15 @@ class AuthSystem {
     }
 }
 
-// Inicializa sistema de autenticação
 const auth = new AuthSystem();
 
-// Tabs do perfil
 document.addEventListener('DOMContentLoaded', () => {
-    // Tabs do perfil
     const tabLinks = document.querySelectorAll('.profile-menu a[data-tab]');
     tabLinks.forEach(link => {
         link.addEventListener('click', (e) => {
-            e.preventDefault();
-            
-            // Ativa link
+            e.preventDefault();   
             tabLinks.forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
-            
-            // Mostra tab correspondente
+            link.classList.add('active');  
             const tabId = link.getAttribute('data-tab');
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.remove('active');
@@ -554,15 +497,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Tabs admin
     const adminTabs = document.querySelectorAll('.admin-tab');
     adminTabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            // Ativa tab
             adminTabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
-            
-            // Mostra conteúdo
             const tabId = tab.getAttribute('data-tab');
             document.querySelectorAll('.admin-tab-content').forEach(content => {
                 content.classList.remove('active');
@@ -571,7 +510,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Modal
     const modal = document.getElementById('book-modal');
     if (modal) {
         const closeBtn = modal.querySelector('.close-modal');
@@ -586,17 +524,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Confirm modal
     const confirmModal = document.getElementById('confirm-modal');
     if (confirmModal) {
         document.getElementById('confirm-cancel').addEventListener('click', () => {
             confirmModal.classList.remove('active');
         });
     }
-    
-    // Carrega dados específicos da página
+
     if (document.getElementById('favorites-list')) {
-        // Carrega favoritos se estiver na página de perfil
         setTimeout(() => {
             if (typeof reservationSystem !== 'undefined') {
                 reservationSystem.loadFavorites();

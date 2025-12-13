@@ -1,4 +1,3 @@
-// Sistema de Criação de Livros
 class CreateBookSystem {
     constructor() {
         this.init();
@@ -24,14 +23,11 @@ class CreateBookSystem {
             }, 2000);
             return;
         }
-        
-        // Mostra nome do admin
         document.querySelector('.create-book-header p').innerHTML += 
             ` <strong>(Logado como: ${currentUser.name})</strong>`;
     }
 
     setupEventListeners() {
-        // Formulário principal
         const form = document.getElementById('create-book-form');
         if (form) {
             form.addEventListener('submit', (e) => {
@@ -40,7 +36,6 @@ class CreateBookSystem {
             });
         }
 
-        // Pré-visualização de imagem
         const imageInput = document.getElementById('book-image-url');
         if (imageInput) {
             imageInput.addEventListener('input', () => {
@@ -48,15 +43,12 @@ class CreateBookSystem {
             });
         }
 
-        // Contador de caracteres da sinopse
         const synopsisInput = document.getElementById('book-synopsis');
         if (synopsisInput) {
             synopsisInput.addEventListener('input', () => {
                 this.updateCharCount();
             });
         }
-
-        // Botão de pré-visualização
         const previewBtn = document.getElementById('preview-btn');
         if (previewBtn) {
             previewBtn.addEventListener('click', () => {
@@ -64,7 +56,6 @@ class CreateBookSystem {
             });
         }
 
-        // Modal
         const modal = document.getElementById('preview-modal');
         if (modal) {
             const closeBtn = modal.querySelector('.close-modal');
@@ -174,7 +165,6 @@ class CreateBookSystem {
         
         modal.classList.add('active');
         
-        // Botão de confirmação no modal
         setTimeout(() => {
             const confirmBtn = document.getElementById('confirm-create-btn');
             if (confirmBtn) {
@@ -204,7 +194,6 @@ class CreateBookSystem {
         let isValid = true;
         let errorMessage = '';
 
-        // Validação do título
         if (!data.title || data.title.length < 3) {
             isValid = false;
             errorMessage = 'O título deve ter pelo menos 3 caracteres';
@@ -213,7 +202,6 @@ class CreateBookSystem {
             this.removeHighlight('book-title');
         }
 
-        // Validação do autor
         if (!data.author || data.author.length < 3) {
             isValid = false;
             errorMessage = 'O autor deve ter pelo menos 3 caracteres';
@@ -222,7 +210,6 @@ class CreateBookSystem {
             this.removeHighlight('book-author');
         }
 
-        // Validação do gênero
         if (!data.genre) {
             isValid = false;
             errorMessage = 'Selecione um gênero';
@@ -231,7 +218,6 @@ class CreateBookSystem {
             this.removeHighlight('book-genre');
         }
 
-        // Validação da sinopse
         if (!data.synopsis || data.synopsis.length < 50) {
             isValid = false;
             errorMessage = 'A sinopse deve ter pelo menos 50 caracteres';
@@ -240,7 +226,6 @@ class CreateBookSystem {
             this.removeHighlight('book-synopsis');
         }
 
-        // Validação da URL da imagem (se fornecida)
         if (data.image && !this.isValidUrl(data.image)) {
             isValid = false;
             errorMessage = 'URL da imagem inválida';
@@ -248,8 +233,6 @@ class CreateBookSystem {
         } else {
             this.removeHighlight('book-image-url');
         }
-
-        // Validação do ISBN (se fornecido)
         if (data.isbn && !/^[0-9\-]+$/.test(data.isbn)) {
             isValid = false;
             errorMessage = 'ISBN deve conter apenas números e hífens';
@@ -258,7 +241,6 @@ class CreateBookSystem {
             this.removeHighlight('book-isbn');
         }
 
-        // Validação do número de páginas (se fornecido)
         if (data.pages && (data.pages < 1 || data.pages > 5000)) {
             isValid = false;
             errorMessage = 'Número de páginas deve ser entre 1 e 5000';
@@ -323,58 +305,58 @@ class CreateBookSystem {
     }
 
     async submitBook() {
-        if (!this.validateForm()) {
-            return;
-        }
+    if (!this.validateForm()) return;
 
-        const bookData = this.getFormData();
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const bookData = this.getFormData();
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    
+    bookData.createdBy = currentUser.id;
+    bookData.createdByName = currentUser.name;
+
+    const submitBtn = document.querySelector('#create-book-form button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+    submitBtn.disabled = true;
+
+    try {
+        const healthCheck = await fetch('http://localhost:3000/api/health');
         
-        // Adicionar dados do criador
-        bookData.createdBy = currentUser.id;
-        bookData.createdByName = currentUser.name;
-
-        // Desativar botão de envio
-        const submitBtn = document.querySelector('#create-book-form button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
-        submitBtn.disabled = true;
-
-        try {
-            // Tentar enviar para a API do servidor
-            const response = await this.sendToServerAPI(bookData);
-            
-            if (response.status === 'success') {
-                this.showMessage('Livro criado com sucesso!', 'success');
-                this.resetForm();
-                
-                // Redirecionar após 2 segundos
-                setTimeout(() => {
-                    window.location.href = 'index.html';
-                }, 2000);
-            } else {
-                throw new Error(response.message || 'Erro ao criar livro');
-            }
-        } catch (error) {
-            console.warn('Falha na API do servidor, usando localStorage:', error);
-            
-            // Fallback para localStorage
-            if (this.saveToLocalStorage(bookData)) {
-                this.showMessage('Livro salvo localmente com sucesso!', 'success');
-                this.resetForm();
-                
-                setTimeout(() => {
-                    window.location.href = 'index.html';
-                }, 2000);
-            } else {
-                this.showMessage('Erro ao salvar o livro', 'error');
-            }
-        } finally {
-            // Reativar botão
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
+        if (!healthCheck.ok) {
+            throw new Error('Servidor offline');
         }
+
+        const response = await fetch('http://localhost:3000/api/books', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bookData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            this.showMessage('Livro criado com sucesso!', 'success');
+            this.resetForm();
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        } else {
+            throw new Error(result.message || 'Erro ao criar livro');
+        }
+    } catch (error) {
+        console.error('Erro:', error);
+        this.showMessage(
+            `Erro ao conectar com o servidor. 
+            Certifique-se que está rodando: npm start`, 
+            'error'
+        );
+    } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
     }
+}
 
     async sendToServerAPI(bookData) {
         try {
@@ -394,12 +376,10 @@ class CreateBookSystem {
 
     saveToLocalStorage(bookData) {
         try {
-            // Gerar ID único
             bookData.id = Date.now().toString();
             bookData.rating = 0;
             bookData.createdAt = new Date().toISOString();
             
-            // Adicionar ao localStorage
             const books = JSON.parse(localStorage.getItem('books') || '[]');
             books.push(bookData);
             localStorage.setItem('books', JSON.stringify(books));
@@ -422,11 +402,9 @@ class CreateBookSystem {
     }
 
     showMessage(message, type) {
-        // Remove mensagem anterior
         const existingMessage = document.querySelector('.message');
         if (existingMessage) existingMessage.remove();
 
-        // Cria nova mensagem
         const messageDiv = document.createElement('div');
         messageDiv.className = `message message-${type}`;
         messageDiv.innerHTML = `
@@ -434,10 +412,8 @@ class CreateBookSystem {
             <button class="close-message">&times;</button>
         `;
 
-        // Adiciona ao body
         document.body.appendChild(messageDiv);
 
-        // Adiciona estilo
         messageDiv.style.cssText = `
             position: fixed;
             top: 20px;
@@ -456,7 +432,6 @@ class CreateBookSystem {
             background: ${type === 'success' ? 'var(--success)' : 'var(--danger)'};
         `;
 
-        // Animação
         const style = document.createElement('style');
         style.textContent = `
             @keyframes slideIn {
@@ -472,13 +447,11 @@ class CreateBookSystem {
         `;
         document.head.appendChild(style);
 
-        // Botão fechar
         const closeBtn = messageDiv.querySelector('.close-message');
         closeBtn.addEventListener('click', () => {
             messageDiv.remove();
         });
 
-        // Remove automaticamente após 5 segundos
         setTimeout(() => {
             if (messageDiv.parentNode) {
                 messageDiv.remove();
@@ -487,5 +460,4 @@ class CreateBookSystem {
     }
 }
 
-// Inicializar sistema
 const createBookSystem = new CreateBookSystem();

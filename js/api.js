@@ -1,4 +1,3 @@
-// API para Thunder Client
 class API {
     constructor() {
         this.baseURL = 'http://localhost:5500';
@@ -9,10 +8,7 @@ class API {
         this.setupAPIEndpoints();
     }
 
-    setupAPIEndpoints() {
-        // Esta API é simulada usando localStorage
-        // Em um projeto real, você usaria um servidor Node.js com Express
-        
+    setupAPIEndpoints() {      
         console.log('API disponível nos seguintes endpoints:');
         console.log('GET    /api/books');
         console.log('GET    /api/books/:id');
@@ -23,7 +19,6 @@ class API {
         console.log('POST   /api/reviews');
     }
 
-    // Métodos simulados para uso com Thunder Client
     static getBooks() {
         return JSON.parse(localStorage.getItem('books') || '[]');
     }
@@ -93,9 +88,7 @@ class API {
         reviews.push(newReview);
         localStorage.setItem('reviews', JSON.stringify(reviews));
         
-        // Atualiza rating do livro
         API.updateBookRating(reviewData.bookId);
-        
         return newReview;
     }
 
@@ -117,23 +110,4 @@ class API {
     }
 }
 
-// Inicializa API
 const api = new API();
-
-// Para testar no Thunder Client, crie uma collection com os seguintes requests:
-/*
-1. GET http://localhost:5500/api/books
-2. POST http://localhost:5500/api/books
-   Body (JSON):
-   {
-     "title": "Novo Livro",
-     "author": "Autor Teste",
-     "synopsis": "Sinopse do livro...",
-     "image": "",
-     "genre": "ficcao"
-   }
-3. PUT http://localhost:5500/api/books/1
-4. DELETE http://localhost:5500/api/books/1
-5. POST http://localhost:5500/api/reservations
-6. POST http://localhost:5500/api/reviews
-*/

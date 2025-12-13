@@ -1,4 +1,3 @@
-// Sistema de Reservas
 class ReservationSystem {
     constructor() {
         this.init();
@@ -10,7 +9,6 @@ class ReservationSystem {
     }
 
     setupEventListeners() {
-        // Filtro de reservas na página principal
         const reservationsFilter = document.getElementById('filter-reservations');
         if (reservationsFilter) {
             reservationsFilter.addEventListener('click', () => {
@@ -18,7 +16,6 @@ class ReservationSystem {
             });
         }
 
-        // Formulário de perfil
         const profileForm = document.getElementById('profile-form');
         if (profileForm) {
             profileForm.addEventListener('submit', (e) => {
@@ -27,7 +24,6 @@ class ReservationSystem {
             });
         }
 
-        // Alterar senha
         const changePasswordForm = document.getElementById('change-password-form');
         if (changePasswordForm) {
             changePasswordForm.addEventListener('submit', (e) => {
@@ -117,12 +113,10 @@ class ReservationSystem {
             `;
         }).join('');
 
-        // Adiciona listeners aos botões
         this.setupReservationButtons();
     }
 
     setupReservationButtons() {
-        // Botão renovar
         document.querySelectorAll('.btn-renew').forEach(button => {
             button.addEventListener('click', (e) => {
                 const reservationId = e.target.closest('button').dataset.reservationId;
@@ -130,7 +124,6 @@ class ReservationSystem {
             });
         });
 
-        // Botão cancelar
         document.querySelectorAll('.btn-cancel').forEach(button => {
             button.addEventListener('click', (e) => {
                 const reservationId = e.target.closest('button').dataset.reservationId;
@@ -181,7 +174,6 @@ class ReservationSystem {
         const reservation = reservations[reservationIndex];
         const returnDate = new Date(reservation.returnDate);
         
-        // Adiciona mais 14 dias
         returnDate.setDate(returnDate.getDate() + 14);
         reservation.returnDate = returnDate.toISOString();
 
@@ -203,7 +195,6 @@ class ReservationSystem {
         auth.showMessage('Reserva cancelada com sucesso', 'success');
         this.loadUserReservations();
         
-        // Atualiza página inicial se estiver nela
         if (document.getElementById('books-container')) {
             bookSystem.renderBooks();
         }
@@ -217,17 +208,14 @@ class ReservationSystem {
         const phone = document.getElementById('profile-phone').value;
         const address = document.getElementById('profile-address').value;
 
-        // Atualiza usuário atual
         const currentUser = auth.getCurrentUser();
         currentUser.name = name;
         currentUser.email = email;
         currentUser.phone = phone;
         currentUser.address = address;
 
-        // Atualiza localStorage
         localStorage.setItem('currentUser', JSON.stringify(currentUser));
 
-        // Atualiza lista de usuários
         const users = JSON.parse(localStorage.getItem('users') || '[]');
         const userIndex = users.findIndex(u => u.id === currentUser.id);
         if (userIndex !== -1) {
@@ -268,17 +256,14 @@ class ReservationSystem {
             return;
         }
 
-        // Verifica senha atual
         if (users[userIndex].password !== currentPassword) {
             auth.showMessage('Senha atual incorreta', 'error');
             return;
         }
 
-        // Atualiza senha
         users[userIndex].password = newPassword;
         localStorage.setItem('users', JSON.stringify(users));
 
-        // Limpa formulário
         document.getElementById('change-password-form').reset();
         
         auth.showMessage('Senha alterada com sucesso!', 'success');
@@ -312,5 +297,4 @@ class ReservationSystem {
     }
 }
 
-// Inicializa sistema de reservas
 const reservationSystem = new ReservationSystem();

@@ -36,6 +36,18 @@
       "rating": 0,
       "createdAt": "2025-12-12T05:19:04.448Z",
       "updatedAt": "2025-12-12T05:21:34.814Z"
+    },
+    {
+      "id": "1765640079480",
+      "title": "Luan aventureiro",
+      "author": "Luan Ferreira",
+      "synopsis": "Luan e seus amigos se aventurando durante sua vida",
+      "image": "",
+      "genre": "outros",
+      "isbn": "",
+      "pages": 0,
+      "rating": 0,
+      "createdAt": "2025-12-13T15:34:39.480Z"
     }
   ],
   "users": [

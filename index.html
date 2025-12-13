@@ -13,12 +13,11 @@
 </head>
 <body>
     <div class="container">
-        <!-- Cabeçalho -->
         <header class="header">
             <nav class="navbar">
                 <div class="logo">
                    <img src="/assets/Camada_1.svg" alt="BIBLIOTEC Logo" class="logo-image">
-                    <h1>BIBLIOTEC</h1>
+                    <h1></h1>
                 </div>
                 <div class="nav-links">
                     <a href="index.html" class="active"><i class="fas fa-home"></i> Início</a>
@@ -30,20 +29,18 @@
                 </div>
             </nav>
         </header>
-
-        <!-- Hero Section -->
         <section class="hero">
             <div class="hero-content">
-                <h2>Descubra mundos através das páginas</h2>
-                <p>16 mil livros esperando por você. Reserve, favorito e mergulhe na leitura.</p>
+                <h2>Descubra mundos através das páginas:</h2>
+                <p>16 livros esperando por você.</p>
+                <p>Reserve, favorite e mergulhe na leitura.</p>
                 <a href="#livros" class="btn-primary">Explorar Livros</a>
-            </div>
+            </div> 
             <div class="hero-image">
                 <i class="fas fa-book-reader"></i>
             </div>
         </section>
 
-        <!-- Filtros e Busca -->
         <section class="filters">
             <div class="search-bar">
                 <input type="text" id="search-input" placeholder="Buscar por título, autor ou gênero...">
@@ -59,25 +56,22 @@
                     <option value="biografia">Biografia</option>
                 </select>
                 <button id="filter-favorites" class="btn-secondary">
-                    <i class="far fa-heart"></i> Favoritos
+                    <i class="far fa-heart"></i> Favoritos:
                 </button>
                 <button id="filter-reservations" class="btn-secondary">
-                    <i class="far fa-calendar-check"></i> Minhas Reservas
+                    <i class="far fa-calendar-check"></i> Minhas Reservas:
                 </button>
             </div>
         </section>
 
-        <!-- Lista de Livros -->
         <section id="livros" class="books-section">
-            <h2 class="section-title">Nossa Coleção</h2>
+            <h2 class="section-title">Nossa Coleção:</h2>
             <div id="books-container" class="books-grid">
-                <!-- Livros serão carregados via JavaScript -->
             </div>
         </section>
 
-        <!-- Sobre a BIBLIOTEC -->
         <section id="sobre" class="about-section">
-            <h2 class="section-title">Sobre a BIBLIOTEC</h2>
+            <h2 class="section-title">Sobre a BIBLIOTEC:</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p>A BIBLIOTEC é uma livraria digital inovadora que conecta leitores aos seus livros favoritos. Oferecemos uma experiência completa de descoberta, reserva e organização de leitura.</p>
@@ -94,17 +88,16 @@
                         </div>
                         <div class="feature">
                             <i class="fas fa-comments"></i>
-                            <h3>Avaliações</h3>
-                            <p>Compartilhe sua opinião sobre as leituras</p>
+                            <h3>Avaliações:</h3>
+                            <p>Compartilhe sua opinião sobre as leituras:</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Avaliações dos Clientes -->
         <section class="reviews-section">
-            <h2 class="section-title">O que nossos leitores dizem</h2>
+            <h2 class="section-title">O que nossos leitores dizem:</h2>
             <div class="reviews-container">
                 <div class="review-card">
                     <div class="review-header">
@@ -166,7 +159,6 @@
             </div>
         </section>
 
-        <!-- Rodapé -->
         <footer class="footer">
             <div class="footer-content">
                 <div class="footer-section">
@@ -193,7 +185,6 @@
         </footer>
     </div>
 
-    <!-- Modal para Detalhes do Livro -->
     <div id="book-modal" class="modal">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
@@ -202,7 +193,7 @@
                 <h3>Avaliações</h3>
                 <div id="reviews-list"></div>
                 <form id="review-form" class="review-form">
-                    <h4>Deixe sua avaliação</h4>
+                    <h4>Deixe sua avaliação:</h4>
                     <div class="rating-input">
                         <span>Avaliação:</span>
                         <div class="stars-input">
@@ -214,7 +205,7 @@
                         </div>
                     </div>
                     <textarea id="review-text" placeholder="Compartilhe sua experiência com este livro..." required></textarea>
-                    <button type="submit" class="btn-primary">Enviar Avaliação</button>
+                    <button type="submit" class="btn-primary">Enviar Avaliação:</button>
                 </form>
             </div>
         </div>

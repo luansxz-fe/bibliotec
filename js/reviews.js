@@ -1,4 +1,3 @@
-    // Sistema de Avaliações
 class ReviewSystem {
     constructor() {
         this.init();
@@ -10,7 +9,6 @@ class ReviewSystem {
     }
 
     setupEventListeners() {
-        // Formulário de avaliação no modal
         const reviewForm = document.getElementById('review-form');
         if (reviewForm) {
             reviewForm.addEventListener('submit', (e) => {
@@ -18,7 +16,6 @@ class ReviewSystem {
                 this.submitReview();
             });
 
-            // Estrelas interativas
             const stars = reviewForm.querySelectorAll('.stars-input i');
             stars.forEach(star => {
                 star.addEventListener('mouseover', (e) => {
@@ -88,20 +85,15 @@ class ReviewSystem {
             date: new Date().toISOString()
         };
 
-        // Salva avaliação
         const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
         reviews.push(review);
         localStorage.setItem('reviews', JSON.stringify(reviews));
 
-        // Atualiza rating médio do livro
         this.updateBookRating(currentBookId);
 
-        // Limpa formulário
         form.reset();
         form.dataset.rating = '0';
         this.highlightStars(0);
-
-        // Recarrega reviews
         bookSystem.loadBookReviews(currentBookId);
         
         auth.showMessage('Avaliação enviada com sucesso!', 'success');
@@ -172,8 +164,6 @@ class ReviewSystem {
                 </div>
             `;
         }).join('');
-
-        // Adiciona listeners aos botões de exclusão
         document.querySelectorAll('.btn-delete-review').forEach(button => {
             button.addEventListener('click', (e) => {
                 const reviewId = e.target.closest('button').dataset.reviewId;
@@ -193,8 +183,6 @@ class ReviewSystem {
         const review = reviews[reviewIndex];
         reviews.splice(reviewIndex, 1);
         localStorage.setItem('reviews', JSON.stringify(reviews));
-
-        // Atualiza rating do livro
         this.updateBookRating(review.bookId);
 
         auth.showMessage('Avaliação excluída com sucesso', 'success');
@@ -245,9 +233,7 @@ class ReviewSystem {
                 </div>
             `;
         }).join('');
-
-        // Adiciona listeners aos botões de exclusão
-        document.querySelectorAll('.btn-delete-review-admin').forEach(button => {
+    document.querySelectorAll('.btn-delete-review-admin').forEach(button => {
             button.addEventListener('click', (e) => {
                 const reviewId = e.target.closest('button').dataset.reviewId;
                 this.deleteReview(reviewId);
@@ -256,5 +242,4 @@ class ReviewSystem {
     }
 }
 
-// Inicializa sistema de avaliações
 const reviewSystem = new ReviewSystem();

@@ -1,4 +1,3 @@
-// Sistema de Gerenciamento de Livros - VERSÃO CORRIGIDA
 class BookSystem {
     constructor() {
         this.books = [];
@@ -8,13 +7,11 @@ class BookSystem {
     init() {
         this.loadBooks();
         
-        // Limpa livros antigos sem imagens
         this.fixBookImages();
         
         this.renderBooks();
         this.setupEventListeners();
         
-        // Adiciona livros iniciais se não existirem
         if (this.books.length === 0) {
             this.addInitialBooks();
         }
@@ -40,7 +37,6 @@ class BookSystem {
     }
 
     fixBookImages() {
-        // Corrige URLs de imagens quebradas
         this.books.forEach(book => {
             if (book.image && book.image.includes('encrypted-tbn')) {
                 book.image = this.getFallbackImage(book.title);
@@ -50,29 +46,25 @@ class BookSystem {
     }
 
     getFallbackImage(title) {
-        // Imagens placeholder confiáveis
         const placeholders = [
-            'https://m.media-amazon.com/images/I/719esIW3D7L._AC_UF1000,1000_QL80_.jpg', //orgulho
-            'https://m.media-amazon.com/images/I/816Yy5v+S5L._AC_UF1000,1000_QL80_.jpg', //solidao
-            'https://m.media-amazon.com/images/I/916WkSH4cGL.jpg',//crime
-            'https://m.media-amazon.com/images/I/81uo8phJ+zL._AC_UF1000,1000_QL80_.jpg', //rosa
-            'https://m.media-amazon.com/images/I/81arD48HpRL._AC_UF1000,1000_QL80_.jpg', //hobbit
+            'https://m.media-amazon.com/images/I/719esIW3D7L._AC_UF1000,1000_QL80_.jpg', 
+            'https://m.media-amazon.com/images/I/816Yy5v+S5L._AC_UF1000,1000_QL80_.jpg', 
+            'https://m.media-amazon.com/images/I/916WkSH4cGL.jpg',
+            'https://m.media-amazon.com/images/I/81uo8phJ+zL._AC_UF1000,1000_QL80_.jpg', 
+            'https://m.media-amazon.com/images/I/81arD48HpRL._AC_UF1000,1000_QL80_.jpg', 
             'https://ia903405.us.archive.org/BookReader/BookReaderImages.php?zip=/7/items/orwell-a-revolucao-dos-bichos/orwell%20-%20a%20revolu%C3%A7%C3%A3o%20dos%20bichos_jp2.zip&file=orwell%20-%20a%20revolu%C3%A7%C3%A3o%20dos%20bichos_jp2/orwell%20-%20a%20revolu%C3%A7%C3%A3o%20dos%20bichos_0000.jp2&id=orwell-a-revolucao-dos-bichos&scale=4&rotate=0',
-            'https://m.media-amazon.com/images/I/61t0bwt1s3L._AC_UF1000,1000_QL80_.jpg',//19
-            'https://upload.wikimedia.org/wikipedia/pt/thumb/1/1d/Harry_Potter_Pedra_Filosofal_2001.jpg/250px-Harry_Potter_Pedra_Filosofal_2001.jpg', //poter
-            'https://br.web.img3.acsta.net/medias/nmedia/18/92/91/32/20224832.jpg',//aneis
-            'https://m.media-amazon.com/images/I/51Fe45NGwkL.jpg', //guerra
-            'https://m.media-amazon.com/images/I/81SVIwe5L9L._UF1000,1000_QL80_.jpg', // prince
-            'https://m.media-amazon.com/images/I/8115Gj1cb6L._UF1000,1000_QL80_.jpg', //metamorfose
-            'https://m.media-amazon.com/images/I/61x1ZHomWUL._AC_UF1000,1000_QL80_.jpg', //casmurro
-            'https://m.media-amazon.com/images/I/61L+4OBhm-L._AC_UF1000,1000_QL80_.jpg', //roubava
-            'https://m.media-amazon.com/images/I/91QSDmqQdaL.jpg', ///codigo
-            'https://br.web.img3.acsta.net/pictures/14/01/23/14/12/101764.jpg', //estrela
-
-
+            'https://m.media-amazon.com/images/I/61t0bwt1s3L._AC_UF1000,1000_QL80_.jpg',
+            'https://upload.wikimedia.org/wikipedia/pt/thumb/1/1d/Harry_Potter_Pedra_Filosofal_2001.jpg/250px-Harry_Potter_Pedra_Filosofal_2001.jpg', 
+            'https://br.web.img3.acsta.net/medias/nmedia/18/92/91/32/20224832.jpg',
+            'https://m.media-amazon.com/images/I/51Fe45NGwkL.jpg', 
+            'https://m.media-amazon.com/images/I/81SVIwe5L9L._UF1000,1000_QL80_.jpg', 
+            'https://m.media-amazon.com/images/I/8115Gj1cb6L._UF1000,1000_QL80_.jpg', 
+            'https://m.media-amazon.com/images/I/61x1ZHomWUL._AC_UF1000,1000_QL80_.jpg', 
+            'https://m.media-amazon.com/images/I/61L+4OBhm-L._AC_UF1000,1000_QL80_.jpg', 
+            'https://m.media-amazon.com/images/I/91QSDmqQdaL.jpg', 
+            'https://br.web.img3.acsta.net/pictures/14/01/23/14/12/101764.jpg', 
         ];
         
-        // Usa hash do título para imagem consistente
         const hash = title.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
         return placeholders[hash % placeholders.length];
     }
@@ -81,7 +73,6 @@ class BookSystem {
     console.log('📖 Adicionando livros iniciais com SUAS fotos exatas...');
     
     const initialBooks = [
-        // 1. DOM CASMURRO
         {
             id: '1',
             title: 'Dom Casmurro',
@@ -94,7 +85,6 @@ class BookSystem {
             rating: 4.5,
             createdAt: new Date().toISOString()
         },
-        // 2. 1984
         {
             id: '2',
             title: '1984',
@@ -107,7 +97,6 @@ class BookSystem {
             rating: 4.8,
             createdAt: new Date().toISOString()
         },
-        // 3. O SENHOR DOS ANÉIS
         {
             id: '3',
             title: 'O Senhor dos Anéis',
@@ -120,7 +109,6 @@ class BookSystem {
             rating: 4.9,
             createdAt: new Date().toISOString()
         },
-        // 4. ORGULHO E PRECONCEITO
         {
             id: '4',
             title: 'Orgulho e Preconceito',
@@ -133,7 +121,6 @@ class BookSystem {
             rating: 4.7,
             createdAt: new Date().toISOString()
         },
-        // 5. A REVOLUÇÃO DOS BICHOS
         {
             id: '5',
             title: 'A Revolução dos Bichos',
@@ -146,7 +133,6 @@ class BookSystem {
             rating: 4.6,
             createdAt: new Date().toISOString()
         },
-        // 6. O PEQUENO PRÍNCIPE
         {
             id: '6',
             title: 'O Pequeno Príncipe',
@@ -159,7 +145,6 @@ class BookSystem {
             rating: 4.8,
             createdAt: new Date().toISOString()
         },
-        // 7. CEM ANOS DE SOLIDÃO
         {
             id: '7',
             title: 'Cem Anos de Solidão',
@@ -172,7 +157,6 @@ class BookSystem {
             rating: 4.7,
             createdAt: new Date().toISOString()
         },
-        // 8. HARRY POTTER
         {
             id: '8',
             title: 'Harry Potter e a Pedra Filosofal',
@@ -185,7 +169,6 @@ class BookSystem {
             rating: 4.9,
             createdAt: new Date().toISOString()
         },
-        // 9. CRIME E CASTIGO
         {
             id: '9',
             title: 'Crime e Castigo',
@@ -198,7 +181,6 @@ class BookSystem {
             rating: 4.6,
             createdAt: new Date().toISOString()
         },
-        // 10. A ARTE DA GUERRA
         {
             id: '10',
             title: 'A Arte da Guerra',
@@ -211,7 +193,6 @@ class BookSystem {
             rating: 4.4,
             createdAt: new Date().toISOString()
         },
-        // 11. O HOBBIT
         {
             id: '11',
             title: 'O Hobbit',
@@ -224,7 +205,6 @@ class BookSystem {
             rating: 4.8,
             createdAt: new Date().toISOString()
         },
-        // 12. A METAMORFOSE
         {
             id: '12',
             title: 'A Metamorfose',
@@ -237,7 +217,6 @@ class BookSystem {
             rating: 4.3,
             createdAt: new Date().toISOString()
         },
-        // 13. O NOME DA ROSA
         {
             id: '13',
             title: 'O Nome da Rosa',
@@ -250,7 +229,6 @@ class BookSystem {
             rating: 4.5,
             createdAt: new Date().toISOString()
         },
-        // 14. A MENINA QUE ROUBAVA LIVROS
         {
             id: '14',
             title: 'A Menina que Roubava Livros',
@@ -263,7 +241,6 @@ class BookSystem {
             rating: 4.7,
             createdAt: new Date().toISOString()
         },
-        // 15. O CÓDIGO DA VINCI
         {
             id: '15',
             title: 'O Código Da Vinci',
@@ -276,7 +253,6 @@ class BookSystem {
             rating: 4.2,
             createdAt: new Date().toISOString()
         },
-        // 16. A CULPA É DAS ESTRELAS
         {
             id: '16',
             title: 'A Culpa é das Estrelas',
@@ -308,8 +284,6 @@ class BookSystem {
         }
 
         let filteredBooks = [...this.books];
-
-        // Aplica filtros
         if (filter) {
             const searchLower = filter.toLowerCase();
             filteredBooks = filteredBooks.filter(book =>
@@ -318,19 +292,14 @@ class BookSystem {
                 book.genre.toLowerCase().includes(searchLower)
             );
         }
-
         if (genre) {
             filteredBooks = filteredBooks.filter(book => book.genre === genre);
         }
-
-        // Renderiza na página principal
         if (container) {
             console.log(`🎨 Renderizando ${filteredBooks.length} livros...`);
             container.innerHTML = filteredBooks.map(book => this.createBookCard(book)).join('');
             this.setupBookCardListeners();
         }
-
-        // Renderiza na admin
         if (adminContainer) {
             adminContainer.innerHTML = `
                 <table class="admin-table">
@@ -351,12 +320,9 @@ class BookSystem {
             this.setupAdminBookListeners();
         }
     }
-
     createBookCard(book) {
         const isFavorite = this.isBookFavorite(book.id);
         const isReserved = this.isBookReserved(book.id);
-        
-        // Garante que a imagem existe
         const bookImage = book.image || this.getFallbackImage(book.title);
         
         return `
@@ -451,8 +417,6 @@ class BookSystem {
 
     setupEventListeners() {
         console.log('🔧 Configurando event listeners...');
-        
-        // Busca
         const searchInput = document.getElementById('search-input');
         const searchBtn = document.getElementById('search-btn');
         
@@ -469,7 +433,6 @@ class BookSystem {
             });
         }
 
-        // Filtro de gênero
         const genreFilter = document.getElementById('genre-filter');
         if (genreFilter) {
             genreFilter.addEventListener('change', () => {
@@ -479,7 +442,6 @@ class BookSystem {
             });
         }
 
-        // Filtro de favoritos
         const favoritesFilter = document.getElementById('filter-favorites');
         if (favoritesFilter) {
             favoritesFilter.addEventListener('click', () => {
@@ -487,7 +449,6 @@ class BookSystem {
             });
         }
 
-        // Adicionar livro (admin)
         const addBookForm = document.getElementById('add-book-form');
         if (addBookForm) {
             addBookForm.addEventListener('submit', (e) => {
@@ -507,7 +468,6 @@ class BookSystem {
                 return;
             }
 
-            // Botões de ação
             card.querySelectorAll('button').forEach(button => {
                 button.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -527,7 +487,6 @@ class BookSystem {
                 });
             });
 
-            // Clique no card (exceto nos botões)
             card.addEventListener('click', (e) => {
                 if (!e.target.closest('button')) {
                     this.showBookDetails(bookId);
@@ -569,14 +528,12 @@ class BookSystem {
         const existingIndex = reservations.findIndex(r => r.bookId === bookId);
 
         if (existingIndex >= 0) {
-            // Cancela reserva
             reservations.splice(existingIndex, 1);
             auth.showMessage('Reserva cancelada', 'success');
         } else {
-            // Cria nova reserva
             const reservationDate = new Date();
             const returnDate = new Date();
-            returnDate.setDate(returnDate.getDate() + 14); // 2 semanas
+            returnDate.setDate(returnDate.getDate() + 14); 
 
             reservations.push({
                 id: Date.now().toString(),
@@ -636,8 +593,6 @@ class BookSystem {
 
         const modal = document.getElementById('book-modal');
         const detailsContainer = document.getElementById('modal-book-details');
-
-        // Garante imagem para o modal
         const bookImage = book.image || this.getFallbackImage(book.title);
 
         detailsContainer.innerHTML = `
@@ -682,7 +637,6 @@ class BookSystem {
 
         modal.classList.add('active');
         
-        // Configura listeners dos botões no modal
         setTimeout(() => {
             modal.querySelectorAll('button[data-action]').forEach(button => {
                 button.addEventListener('click', (e) => {
@@ -695,13 +649,11 @@ class BookSystem {
                             this.toggleFavorite(bookId);
                             break;
                     }
-                    // Atualiza modal
                     this.showBookDetails(bookId);
                 });
             });
         }, 100);
 
-        // Carrega reviews
         this.loadBookReviews(bookId);
     }
 
@@ -724,7 +676,6 @@ class BookSystem {
             return;
         }
 
-        // Usa imagem fornecida ou placeholder
         const bookImage = image || this.getFallbackImage(title);
 
         const newBook = {
@@ -744,7 +695,6 @@ class BookSystem {
         this.saveBooks();
         this.renderBooks();
 
-        // Limpa formulário
         document.getElementById('add-book-form').reset();
         auth.showMessage('Livro adicionado com sucesso!', 'success');
     }
@@ -752,8 +702,6 @@ class BookSystem {
     editBook(bookId) {
         const book = this.books.find(b => b.id === bookId);
         if (!book) return;
-
-        // Preenche formulário
         document.getElementById('book-title').value = book.title;
         document.getElementById('book-author').value = book.author;
         document.getElementById('book-image').value = book.image || '';
@@ -762,7 +710,6 @@ class BookSystem {
         document.getElementById('book-isbn').value = book.isbn || '';
         document.getElementById('book-pages').value = book.pages || '';
 
-        // Altera comportamento do botão
         const form = document.getElementById('add-book-form');
         const submitBtn = form.querySelector('button[type="submit"]');
         
@@ -774,13 +721,11 @@ class BookSystem {
             e.preventDefault();
             this.updateBook(bookId);
             
-            // Restaura comportamento original
             submitBtn.innerHTML = originalText;
             form.onsubmit = originalSubmit;
             form.reset();
         };
 
-        // Rola para o formulário
         form.scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -872,5 +817,4 @@ class BookSystem {
     }
 }
 
-// Inicializa sistema de livros
 const bookSystem = new BookSystem();
